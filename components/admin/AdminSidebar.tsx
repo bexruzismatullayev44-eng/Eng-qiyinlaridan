@@ -25,10 +25,12 @@ export default function AdminSidebar() {
     <aside className="fixed left-0 top-0 flex min-h-screen w-60 flex-col justify-between bg-black">
       <div>
         <div className="flex items-center gap-3 px-6 py-6">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-bold text-black">
-            JP
-          </div>
-          <span className="text-lg font-bold text-white">JobPortal</span>
+          <Link href="/">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-bold text-black">
+              JP
+            </div>
+            <span className="text-lg font-bold text-white">JobPortal</span>
+          </Link>
         </div>
 
         <div className="px-4">

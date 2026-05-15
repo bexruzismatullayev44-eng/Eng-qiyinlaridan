@@ -67,21 +67,17 @@ export default function ApplyModal({
 
   return (
     <>
-      {/* Overlay */}
       <div
         className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-
-      {/* Modal */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="apply-modal-title"
         className="fixed left-1/2 top-1/2 z-[101] w-[500px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-violet-100 bg-white/95 p-8 shadow-2xl backdrop-blur-xl"
       >
-        {/* Header */}
         <div className="mb-5 flex items-start justify-between">
           <div>
             <h2
@@ -105,8 +101,6 @@ export default function ApplyModal({
             <X size={20} />
           </button>
         </div>
-
-        {/* Job Info */}
         <div className="mb-6 rounded-2xl border border-violet-100 bg-violet-50 p-4">
           <p className="text-sm text-gray-500">Applying for</p>
 
@@ -118,8 +112,6 @@ export default function ApplyModal({
             {company}
           </p>
         </div>
-
-        {/* Name */}
         <div className="mb-5">
           <label
             htmlFor="apply-name"
