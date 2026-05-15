@@ -1,0 +1,88 @@
+'use client';
+
+import Link from 'next/link';
+import { useIsAdmin } from '@/lib/useIsAdmin';
+
+export default function Footer() {
+	const { isAdmin, hydrated } = useIsAdmin();
+
+	return (
+		<footer className='bg-black px-4 pb-6 pt-14 text-violet-200'>
+			<div className='mx-auto max-w-6xl'>
+				<div className='mb-12 grid grid-cols-1 gap-10 sm:grid-cols-3'>
+					<div>
+						<h4 className='mb-4 text-lg font-semibold text-white'>
+							About JobPortal
+						</h4>
+
+						<p className='text-sm leading-relaxed text-violet-200'>
+							Your trusted platform for discovering modern career opportunities,
+							connecting talented people with top companies worldwide.
+						</p>
+					</div>
+					<div>
+						<h4 className='mb-4 text-lg font-semibold text-white'>
+							Quick Links
+						</h4>
+
+						<ul className='space-y-3 text-sm'>
+							<li>
+								<Link
+									href='/jobs'
+									className='transition-all duration-300 hover:text-white'
+								>
+									Browse Jobs
+								</Link>
+							</li>
+
+							{hydrated && isAdmin ? (
+								<li>
+									<Link
+										href='/admin/jobs'
+										className='transition-all duration-300 hover:text-white'
+									>
+										Admin Panel
+									</Link>
+								</li>
+							) : (
+								<li>
+									<Link
+										href='/admin'
+										className='transition-all duration-300 hover:text-white'
+									>
+										Admin Login
+									</Link>
+								</li>
+							)}
+						</ul>
+					</div>
+					<div>
+						<h4 className='mb-4 text-lg font-semibold text-white'>
+							Contact
+						</h4>
+
+						<p className='text-sm'>
+							<a
+								href='mailto:aminovamadinabonu@gmail.com'
+								className='transition-all duration-300 hover:text-white'
+							>
+								O'xshadi@gmail.com
+							</a>
+						</p>
+					</div>
+				</div>
+				<div className='border-t border-gray-600 pt-6 text-center text-sm text-white'>
+					© 2026 JobPortal. All rights reserved by{' '}
+					<a
+						href='https://t.me/Behruz_Ismatullayev'
+						target='_blank'
+						rel='noopener noreferrer'
+						className='font-medium transition-all duration-300 hover:text-white'
+					>
+						@By Bexruz Ismatullayev
+					</a>
+				</div>
+			</div>
+		</footer>
+	);
+}
